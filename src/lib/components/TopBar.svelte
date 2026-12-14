@@ -126,13 +126,13 @@
   .lang-tabs {
     display: flex;
     align-items: center;
-    gap: 0.25rem;
+    gap: 0.15rem;
     flex-wrap: wrap;
   }
 
   .lang-tab {
-    padding: 0.45rem 0.75rem;
-    font-size: 0.84rem;
+    padding: 0.42rem 0.56rem;
+    font-size: 0.8rem;
     font-weight: 500;
     color: var(--text-muted);
     border-bottom: 2px solid transparent;

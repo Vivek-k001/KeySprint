@@ -2,7 +2,16 @@
  * Curated real-world code snippets organized by language track.
  * Kept clean and idiomatic for realistic developer typing practice.
  */
-export const LANGUAGES = ['JavaScript', 'Python', 'Dart / Flutter', 'SQL', 'Svelte'];
+export const LANGUAGES = [
+  'JavaScript',
+  'Python',
+  'Dart / Flutter',
+  'SQL',
+  'Svelte',
+  'Java',
+  'C',
+  'React / JSX'
+];
 
 export const SNIPPETS = {
   JavaScript: [
@@ -262,6 +271,167 @@ DO UPDATE SET
 </script>
 
 <svelte:window onkeydown={handleKeydown} />`
+    }
+  ],
+
+  Java: [
+    {
+      id: 'java-stream-filter',
+      title: 'UserStats.java',
+      code: `import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+public class UserStats {
+    public static Map<String, Long> countByRole(List<User> users) {
+        return users.stream()
+            .filter(User::isActive)
+            .collect(Collectors.groupingBy(
+                User::getRole,
+                Collectors.counting()
+            ));
+    }
+}`
+    },
+    {
+      id: 'java-binary-search',
+      title: 'BinarySearch.java',
+      code: `public static int binarySearch(int[] nums, int target) {
+    int left = 0;
+    int right = nums.length - 1;
+    while (left <= right) {
+        int mid = left + (right - left) / 2;
+        if (nums[mid] == target) return mid;
+        if (nums[mid] < target) left = mid + 1;
+        else right = mid - 1;
+    }
+    return -1;
+}`
+    },
+    {
+      id: 'java-record-service',
+      title: 'TaskService.java',
+      code: `public record Task(String id, String title, boolean done) {}
+
+public class TaskService {
+    public Task completeTask(Task task) {
+        if (task.done()) {
+            return task;
+        }
+        return new Task(task.id(), task.title(), true);
+    }
+}`
+    }
+  ],
+
+  C: [
+    {
+      id: 'c-ring-buffer',
+      title: 'ring_buffer.c',
+      code: `#include <stdbool.h>
+#include <stddef.h>
+
+typedef struct {
+    int data[64];
+    size_t head;
+    size_t tail;
+    size_t count;
+} RingBuffer;
+
+bool rb_push(RingBuffer *rb, int value) {
+    if (rb->count == 64) return false;
+    rb->data[rb->tail] = value;
+    rb->tail = (rb->tail + 1) % 64;
+    rb->count++;
+    return true;
+}`
+    },
+    {
+      id: 'c-swap-reverse',
+      title: 'reverse_array.c',
+      code: `#include <stdio.h>
+
+void reverse(int *arr, int len) {
+    int left = 0;
+    int right = len - 1;
+    while (left < right) {
+        int temp = arr[left];
+        arr[left] = arr[right];
+        arr[right] = temp;
+        left++;
+        right--;
+    }
+}`
+    },
+    {
+      id: 'c-linked-list',
+      title: 'node_sum.c',
+      code: `typedef struct Node {
+    int value;
+    struct Node *next;
+} Node;
+
+int sum_list(const Node *head) {
+    int total = 0;
+    while (head != NULL) {
+        total += head->value;
+        head = head->next;
+    }
+    return total;
+}`
+    }
+  ],
+
+  'React / JSX': [
+    {
+      id: 'react-search-filter',
+      title: 'SearchList.jsx',
+      code: `import { useState, useMemo } from 'react';
+
+export function SearchList({ items }) {
+  const [query, setQuery] = useState('');
+
+  const visible = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return items.filter((item) => item.name.toLowerCase().includes(q));
+  }, [items, query]);
+
+  return (
+    <div>
+      <input value={query} onChange={(e) => setQuery(e.target.value)} />
+      <ul>{visible.map((i) => <li key={i.id}>{i.name}</li>)}</ul>
+    </div>
+  );
+}`
+    },
+    {
+      id: 'react-toggle-hook',
+      title: 'useToggle.jsx',
+      code: `import { useState, useCallback } from 'react';
+
+export function useToggle(initial = false) {
+  const [open, setOpen] = useState(initial);
+  const toggle = useCallback(() => {
+    setOpen((prev) => !prev);
+  }, []);
+  return [open, toggle];
+}`
+    },
+    {
+      id: 'react-status-badge',
+      title: 'StatusCard.jsx',
+      code: `export function StatusCard({ title, count, active, onSelect }) {
+  return (
+    <button
+      type="button"
+      className={active ? 'card active' : 'card'}
+      onClick={() => onSelect(title)}
+    >
+      <span>{title}</span>
+      <strong>{count}</strong>
+    </button>
+  );
+}`
     }
   ]
 };
