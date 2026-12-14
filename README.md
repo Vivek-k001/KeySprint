@@ -1,0 +1,34 @@
+# KeySprint
+
+A minimalist, zero-clutter **Developer Typing Speed Trainer** built with **Svelte 5** and **Vite**.
+
+Practice typing real-world code snippets across **JavaScript**, **Python**, **Dart / Flutter**, **SQL**, and **Svelte** with instant per-keystroke feedback, a live QWERTY keystroke accuracy heatmap, and a WPM-over-time chart.
+
+---
+
+## Features
+
+- **5 Language Tracks:** Curated idiomatic snippets for JavaScript, Python, Dart / Flutter, SQL, and Svelte 5.
+- **Timer & Snippet Modes:** `15s`, `30s`, `60s`, or full `Snippet` completion.
+- **Auto-Indent on Newline:** Pressing `Enter` automatically advances past leading indentation on the next line.
+- **Live Analytics:**
+  - Real-time **WPM**, **Accuracy %**, **Timer**, and **Key Streak**.
+  - **QWERTY Keystroke Heatmap** highlighting accurate vs. error-prone keys.
+  - **WPM Over Time** SVG line chart with peak WPM tracking.
+- **Flat Matte UI:** Zero-gradient dark (*Matte Graphite & Terracotta*) and light (*Warm Paper*) themes, plus optional Web Audio API key clicks and `localStorage` personal bests.
+- **Keyboard-First Controls:** `Tab` to restart, `Esc` to switch snippets.
+
+---
+
+## Run Locally
+
+```bash
+npm install
+npm run dev
+```
+
+Build for production:
+
+```bash
+npm run build
+```
