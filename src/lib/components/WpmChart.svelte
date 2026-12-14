@@ -1,8 +1,8 @@
 <script>
   let { samples = [] } = $props();
 
-  const W = 420;
-  const H = 122;
+  const W = 620;
+  const H = 128;
   const PAD_L = 32;
   const PAD_R = 14;
   const PAD_T = 14;
@@ -118,6 +118,7 @@
     display: flex;
     flex-direction: column;
     gap: 0.45rem;
+    height: 100%;
   }
 
   .panel-header {
@@ -156,7 +157,8 @@
 
   .chart {
     width: 100%;
-    height: auto;
+    height: 100%;
+    max-height: 142px;
     display: block;
   }
 

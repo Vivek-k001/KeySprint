@@ -122,6 +122,7 @@
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
+    height: 100%;
   }
 
   .panel-header {
@@ -183,7 +184,7 @@
   }
 
   .keycap {
-    height: 22px;
+    height: 24px;
     display: flex;
     align-items: center;
     justify-content: center;

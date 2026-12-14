@@ -353,11 +353,10 @@
 
 <style>
   .shell {
-    max-width: 1180px;
+    width: 100%;
     height: 100dvh;
     overflow: hidden;
-    margin: 0 auto;
-    padding: 0 1.25rem 0.85rem;
+    padding: 0 1.15rem 0.85rem;
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
@@ -365,7 +364,7 @@
 
   .main-grid {
     display: grid;
-    grid-template-columns: 184px minmax(0, 1fr);
+    grid-template-columns: 205px minmax(0, 1fr);
     gap: 0.85rem;
     flex: 1;
     min-height: 0;
