@@ -1,4 +1,21 @@
 <script>
+  const CARET_STYLES = ['bar', 'hollow', 'underline'];
+  const CARET_SPEEDS = {
+    snappy: '85ms',
+    smooth: '150ms',
+    glide: '280ms'
+  };
+  const SPEED_ORDER = ['snappy', 'smooth', 'glide'];
+
+  function loadPref(key, fallback, allowed) {
+    try {
+      const val = localStorage.getItem(key);
+      return allowed.includes(val) ? val : fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
   let {
     snippetTitle,
     language,
@@ -14,10 +31,80 @@
   } = $props();
 
   let arenaEl = $state(null);
+  let linesEl = $state(null);
+  let caretStyle = $state(loadPref('keysprint_caret_style', 'bar', CARET_STYLES));
+  let caretSpeed = $state(loadPref('keysprint_caret_speed', 'smooth', SPEED_ORDER));
+  let caret = $state({ left: 0, top: 0, width: 9, height: 22, ready: false });
+  let isTyping = $state(false);
+  let blinkTimer = null;
 
   export function focusArena() {
     arenaEl?.focus();
   }
+
+  function cycleCaretStyle() {
+    const next = CARET_STYLES[(CARET_STYLES.indexOf(caretStyle) + 1) % CARET_STYLES.length];
+    caretStyle = next;
+    try {
+      localStorage.setItem('keysprint_caret_style', next);
+    } catch {}
+    arenaEl?.focus();
+  }
+
+  function cycleCaretSpeed() {
+    const next = SPEED_ORDER[(SPEED_ORDER.indexOf(caretSpeed) + 1) % SPEED_ORDER.length];
+    caretSpeed = next;
+    try {
+      localStorage.setItem('keysprint_caret_speed', next);
+    } catch {}
+    arenaEl?.focus();
+  }
+
+  function measureCaret() {
+    if (!linesEl) return;
+    const target = linesEl.querySelector('[data-cursor="true"]');
+    if (!target) return;
+
+    const linesRect = linesEl.getBoundingClientRect();
+    const charRect = target.getBoundingClientRect();
+
+    caret = {
+      left: charRect.left - linesRect.left,
+      top: charRect.top - linesRect.top,
+      width: charRect.width || 9,
+      height: charRect.height || 22,
+      ready: true
+    };
+
+    target.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+  }
+
+  $effect(() => {
+    const _deps = [typed, code, status, caretStyle];
+    const raf = requestAnimationFrame(measureCaret);
+    return () => cancelAnimationFrame(raf);
+  });
+
+  $effect(() => {
+    if (typed.length === 0 && status === 'idle') {
+      isTyping = false;
+      return;
+    }
+    isTyping = true;
+    clearTimeout(blinkTimer);
+    blinkTimer = setTimeout(() => {
+      isTyping = false;
+    }, 750);
+    return () => clearTimeout(blinkTimer);
+  });
+
+  $effect(() => {
+    arenaEl?.focus();
+    const onResize = () => requestAnimationFrame(measureCaret);
+    window.addEventListener('resize', onResize);
+    document.fonts?.ready.then(onResize);
+    return () => window.removeEventListener('resize', onResize);
+  });
 
   // Split code into lines with each character's global index for fast O(N) rendering
   let lines = $derived.by(() => {
@@ -71,7 +158,20 @@
     onkeydown={onKeydown}
     onclick={() => arenaEl?.focus()}
   >
-    <div class="code-lines mono">
+    <div bind:this={linesEl} class="code-lines mono">
+      {#if status !== 'finished' && caret.ready}
+        <span
+          class="smooth-caret {caretStyle}"
+          class:blinking={!isTyping && isFocused}
+          style:transform="translate3d({caret.left}px, {caret.top}px, 0)"
+          style:width={caretStyle === 'bar' ? '2px' : `${Math.max(caret.width, 8)}px`}
+          style:height={caretStyle === 'underline' ? '2px' : `${caret.height}px`}
+          style:margin-top={caretStyle === 'underline' ? `${caret.height - 2}px` : '0px'}
+          style:--caret-duration={CARET_SPEEDS[caretSpeed]}
+          aria-hidden="true"
+        ></span>
+      {/if}
+
       {#each lines as line, lineIdx}
         <div class="code-line">
           <span class="line-num">{String(lineIdx + 1).padStart(2, '0')}</span>
@@ -88,6 +188,7 @@
               <span
                 class="ch {state}"
                 class:newline-mark={token.isNewline}
+                data-cursor={state === 'current' ? 'true' : undefined}
               >{token.isNewline ? (state === 'current' ? '↵' : ' ') : token.char}</span>
             {/each}
           </span>
@@ -112,7 +213,15 @@
         <kbd>Esc</kbd> switch snippet
       </button>
     </div>
-    <div class="auto-indent-note mono">Enter auto-indents next line</div>
+    <div class="caret-controls mono">
+      <button type="button" class="caret-pill" onclick={cycleCaretStyle} title="Cycle caret style">
+        caret: {caretStyle}
+      </button>
+      <button type="button" class="caret-pill" onclick={cycleCaretSpeed} title="Cycle caret glide speed">
+        glide: {caretSpeed}
+      </button>
+      <span class="auto-indent-note">Enter auto-indents</span>
+    </div>
   </div>
 </section>
 
@@ -167,12 +276,53 @@
   }
 
   .code-lines {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: 0.18rem;
     font-size: 0.96rem;
     line-height: 1.65;
     user-select: none;
+  }
+
+  .smooth-caret {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 2;
+    border-radius: 1.5px;
+    will-change: transform;
+    transition:
+      transform var(--caret-duration, 150ms) cubic-bezier(0, 0.55, 0.45, 1),
+      width 120ms ease,
+      height 120ms ease,
+      margin-top 120ms ease;
+  }
+
+  .smooth-caret.bar,
+  .smooth-caret.underline {
+    background: var(--accent);
+  }
+
+  .smooth-caret.hollow {
+    background: transparent;
+    border: 1.5px solid var(--accent);
+    border-radius: 3px;
+  }
+
+  .smooth-caret.blinking {
+    animation: caret-blink 1.25s ease-out infinite;
+  }
+
+  @keyframes caret-blink {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.12;
+    }
   }
 
   .code-line {
@@ -213,8 +363,6 @@
 
   .ch.current {
     color: var(--text);
-    box-shadow: inset 2px 0 0 0 var(--accent);
-    background: var(--accent-tint);
   }
 
   .ch.newline-mark {
@@ -281,6 +429,28 @@
     border: 1px solid var(--border-strong);
     border-radius: 4px;
     background: var(--surface);
+    color: var(--text);
+  }
+
+  .caret-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+  }
+
+  .caret-pill {
+    font-size: 0.71rem;
+    color: var(--text-muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.14rem 0.48rem;
+    transition: border-color 120ms ease, color 120ms ease;
+  }
+
+  .caret-pill:hover {
+    border-color: var(--border-strong);
     color: var(--text);
   }
 

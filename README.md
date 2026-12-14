@@ -11,6 +11,7 @@ Practice typing real-world code snippets across **JavaScript**, **Python**, **Da
 - **8 Language Tracks:** Curated idiomatic snippets for JavaScript, Python, Dart / Flutter, SQL, Svelte 5, Java, C, and React / JSX.
 - **Timer & Snippet Modes:** `15s`, `30s`, `60s`, or full `Snippet` completion.
 - **Auto-Indent on Newline:** Pressing `Enter` automatically advances past leading indentation on the next line.
+- **Smooth Animated Caret:** GPU-accelerated gliding caret (`bar`, `hollow`, `underline` styles with `snappy`, `smooth`, and `glide` speeds) that pauses blinking while typing.
 - **Live Analytics:**
   - Real-time **WPM**, **Accuracy %**, **Timer**, and **Key Streak**.
   - **QWERTY Keystroke Heatmap** highlighting accurate vs. error-prone keys.
