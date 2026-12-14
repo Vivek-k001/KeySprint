@@ -20,5 +20,5 @@ Practice typing real-world code snippets across **JavaScript**, **Python**, **Da
   - Real-time **WPM**, **Accuracy %**, **Timer**, and **Key Streak**.
   - **QWERTY Keystroke Heatmap** highlighting accurate vs. error-prone keys.
   - **WPM Over Time** SVG line chart with peak WPM tracking.
-- **Flat Matte UI:** Zero-gradient dark (*Matte Graphite & Terracotta*) and light (*Warm Paper*) themes, plus optional Web Audio API key clicks and `localStorage` personal bests.
+- **Flat Matte UI & Mechanical Audio:** Zero-gradient dark (*Matte Graphite & Terracotta*) and light (*Warm Paper*) themes, procedural mechanical switch acoustics (`thock`, `tactile`, `clicky` with stereo key panning), and `localStorage` personal bests.
 - **Keyboard-First Controls:** `Tab` to restart, `Esc` to switch snippets.

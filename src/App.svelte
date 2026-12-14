@@ -1,6 +1,6 @@
 <script>
   import { getNextSnippet } from './lib/snippets.js';
-  import { playKeyClick } from './lib/sound.js';
+  import { SWITCH_PROFILES, playKeyClick, unlockAudio } from './lib/sound.js';
   import TopBar from './lib/components/TopBar.svelte';
   import LanguageSidebar from './lib/components/LanguageSidebar.svelte';
   import MetricsStrip from './lib/components/MetricsStrip.svelte';
@@ -56,10 +56,20 @@
     }
   }
 
+  function loadSoundProfile() {
+    try {
+      const saved = localStorage.getItem('keysprint_sound_profile');
+      return SWITCH_PROFILES.includes(saved) ? saved : 'thock';
+    } catch {
+      return 'thock';
+    }
+  }
+
   let language = $state('Dart / Flutter');
   let mode = $state('30'); // '15' | '30' | '60' | 'snippet'
   let snippet = $state(getNextSnippet('Dart / Flutter'));
   let soundEnabled = $state(false);
+  let soundProfile = $state(loadSoundProfile());
   let theme = $state(loadTheme());
   let personalBests = $state(loadBests());
 
@@ -219,6 +229,7 @@
       event.preventDefault();
       if (typed.length > 0) {
         typed = typed.slice(0, -1);
+        if (soundEnabled) playKeyClick(true, ' ', soundProfile);
       }
       return;
     }
@@ -255,7 +266,7 @@
     }
 
     recordKeyHit(expected, isMatch);
-    if (soundEnabled) playKeyClick(isMatch);
+    if (soundEnabled) playKeyClick(isMatch, inputChar, soundProfile);
 
     let nextTyped = typed + inputChar;
 
@@ -286,6 +297,33 @@
     mode = nextMode;
     resetRun();
   }
+
+  async function toggleSound() {
+    const next = !soundEnabled;
+    soundEnabled = next;
+    if (next) {
+      await unlockAudio();
+      playKeyClick(true, 'f', soundProfile);
+    }
+    queueMicrotask(() => arenaRef?.focusArena());
+  }
+
+  async function cycleSoundProfile() {
+    const idx = SWITCH_PROFILES.indexOf(soundProfile);
+    const next = SWITCH_PROFILES[(idx + 1) % SWITCH_PROFILES.length];
+    soundProfile = next;
+    try {
+      localStorage.setItem('keysprint_sound_profile', next);
+    } catch {}
+    await unlockAudio();
+    playKeyClick(true, 'f', next);
+    queueMicrotask(() => arenaRef?.focusArena());
+  }
+
+  function toggleTheme() {
+    theme = theme === 'dark' ? 'light' : 'dark';
+    queueMicrotask(() => arenaRef?.focusArena());
+  }
 </script>
 
 <div class="shell">
@@ -293,11 +331,13 @@
     {language}
     {mode}
     {soundEnabled}
+    {soundProfile}
     {theme}
     bestWpm={personalBests[language] ?? 0}
     onSelectMode={selectMode}
-    onToggleSound={() => (soundEnabled = !soundEnabled)}
-    onToggleTheme={() => (theme = theme === 'dark' ? 'light' : 'dark')}
+    onToggleSound={toggleSound}
+    onCycleSoundProfile={cycleSoundProfile}
+    onToggleTheme={toggleTheme}
   />
 
   <div class="main-grid">

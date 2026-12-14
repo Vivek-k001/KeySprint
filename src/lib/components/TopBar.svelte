@@ -10,10 +10,12 @@
     language,
     mode,
     soundEnabled,
+    soundProfile = 'thock',
     theme,
     bestWpm = 0,
     onSelectMode,
     onToggleSound,
+    onCycleSoundProfile,
     onToggleTheme
   } = $props();
 </script>
@@ -50,11 +52,23 @@
         class="icon-btn mono"
         class:active={soundEnabled}
         onclick={onToggleSound}
-        title={soundEnabled ? 'Mute key sound' : 'Enable key sound'}
+        title={soundEnabled ? 'Mute key sound' : 'Enable mechanical key sound'}
         aria-label="Toggle key sound"
       >
         {soundEnabled ? 'SFX ON' : 'SFX OFF'}
       </button>
+
+      {#if soundEnabled}
+        <button
+          type="button"
+          class="icon-btn mono"
+          onclick={onCycleSoundProfile}
+          title="Switch mechanical switch sound (thock / tactile / clicky)"
+          aria-label="Cycle switch sound profile"
+        >
+          {soundProfile}
+        </button>
+      {/if}
 
       <button
         type="button"
