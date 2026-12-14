@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 76" width="360" height="76" fill="none">
+  <rect x="1" y="1" width="358" height="74" rx="10" fill="#141517" stroke="#2A2D34" stroke-width="1.5"/>
+  <rect x="18" y="16" width="44" height="44" rx="8" fill="#1C1E22" stroke="#2A2D34" stroke-width="1.5"/>
+  <path d="M30 31L39 38L30 45" stroke="#D97757" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="42" y1="45" x2="51" y2="45" stroke="#E6E4DD" stroke-width="2.8" stroke-linecap="round"/>
+  <text x="78" y="42" fill="#E6E4DD" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="25" font-weight="700" letter-spacing="-0.5">KeySprint</text>
+  <rect x="219" y="23" width="3" height="22" rx="1" fill="#D97757"/>
+  <text x="79" y="59" fill="#6B707B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="1.6">DEVELOPER TYPING TRAINER</text>
+</svg>

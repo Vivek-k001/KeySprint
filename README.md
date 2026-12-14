@@ -1,8 +1,12 @@
-# KeySprint
+<p align="left">
+  <img src="public/logo.svg" alt="KeySprint — Developer Typing Speed Trainer" width="360" />
+</p>
 
 A minimalist, zero-clutter **Developer Typing Speed Trainer** built with **Svelte 5** and **Vite**.
 
-Practice typing real-world code snippets across **JavaScript**, **Python**, **Dart / Flutter**, **SQL**, **Svelte**, **Java**, **C**, and **React / JSX** with instant per-keystroke feedback, a live QWERTY keystroke accuracy heatmap, and a WPM-over-time chart.
+Practice typing real-world code snippets across **JavaScript**, **Python**, **Dart / Flutter**, **SQL**, **Svelte**, **Java**, **C**, and **React / JSX** with instant per-keystroke feedback, a smooth gliding caret, a live QWERTY keystroke accuracy heatmap, and a WPM-over-time chart.
+
+**Live:** [vivek-k001.github.io/KeySprint](https://vivek-k001.github.io/KeySprint/)
 
 ---
 
@@ -18,18 +22,3 @@ Practice typing real-world code snippets across **JavaScript**, **Python**, **Da
   - **WPM Over Time** SVG line chart with peak WPM tracking.
 - **Flat Matte UI:** Zero-gradient dark (*Matte Graphite & Terracotta*) and light (*Warm Paper*) themes, plus optional Web Audio API key clicks and `localStorage` personal bests.
 - **Keyboard-First Controls:** `Tab` to restart, `Esc` to switch snippets.
-
----
-
-## Run Locally
-
-```bash
-npm install
-npm run dev
-```
-
-Build for production:
-
-```bash
-npm run build
-```
