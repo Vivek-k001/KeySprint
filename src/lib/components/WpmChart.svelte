@@ -2,11 +2,11 @@
   let { samples = [] } = $props();
 
   const W = 420;
-  const H = 150;
+  const H = 122;
   const PAD_L = 32;
   const PAD_R = 14;
-  const PAD_T = 18;
-  const PAD_B = 22;
+  const PAD_T = 14;
+  const PAD_B = 18;
 
   let plotW = W - PAD_L - PAD_R;
   let plotH = H - PAD_T - PAD_B;
@@ -114,10 +114,10 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 8px;
-    padding: 0.95rem 1.05rem;
+    padding: 0.7rem 0.9rem;
     display: flex;
     flex-direction: column;
-    gap: 0.65rem;
+    gap: 0.45rem;
   }
 
   .panel-header {
@@ -149,6 +149,9 @@
 
   .chart-wrap {
     width: 100%;
+    flex: 1;
+    display: flex;
+    align-items: center;
   }
 
   .chart {

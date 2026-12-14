@@ -28,28 +28,29 @@
   .metrics {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.75rem;
+    gap: 0.65rem;
+    flex-shrink: 0;
   }
 
   .metric-card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 7px;
-    padding: 0.8rem 1rem;
+    padding: 0.55rem 0.85rem;
     display: flex;
     flex-direction: column;
-    gap: 0.3rem;
+    gap: 0.16rem;
   }
 
   .metric-label {
-    font-size: 0.68rem;
+    font-size: 0.65rem;
     font-weight: 600;
     letter-spacing: 0.08em;
     color: var(--text-muted);
   }
 
   .metric-value {
-    font-size: 1.45rem;
+    font-size: 1.24rem;
     font-weight: 600;
     letter-spacing: -0.02em;
     color: var(--text);

@@ -227,9 +227,11 @@
 
 <style>
   .arena-wrap {
+    flex: 1;
+    min-height: 0;
     display: flex;
     flex-direction: column;
-    gap: 0.55rem;
+    gap: 0.4rem;
   }
 
   .arena-meta {
@@ -260,13 +262,16 @@
 
   .code-arena {
     position: relative;
+    flex: 1;
+    min-height: 0;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 8px;
-    padding: 1.25rem 1.35rem;
-    min-height: 250px;
+    padding: 0.9rem 1.15rem;
     outline: none;
-    overflow-x: auto;
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
     cursor: text;
     transition: border-color 120ms ease;
   }
@@ -279,9 +284,9 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: 0.18rem;
-    font-size: 0.96rem;
-    line-height: 1.65;
+    gap: 0.12rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
     user-select: none;
   }
 

@@ -2,6 +2,7 @@
   import { getNextSnippet } from './lib/snippets.js';
   import { playKeyClick } from './lib/sound.js';
   import TopBar from './lib/components/TopBar.svelte';
+  import LanguageSidebar from './lib/components/LanguageSidebar.svelte';
   import MetricsStrip from './lib/components/MetricsStrip.svelte';
   import CodeArena from './lib/components/CodeArena.svelte';
   import KeystrokeHeatmap from './lib/components/KeystrokeHeatmap.svelte';
@@ -294,78 +295,108 @@
     {soundEnabled}
     {theme}
     bestWpm={personalBests[language] ?? 0}
-    onSelectLanguage={selectLanguage}
     onSelectMode={selectMode}
     onToggleSound={() => (soundEnabled = !soundEnabled)}
     onToggleTheme={() => (theme = theme === 'dark' ? 'light' : 'dark')}
   />
 
-  <main class="workspace">
-    <MetricsStrip
-      {wpm}
-      {accuracy}
-      {timeDisplay}
-      {timeLabel}
-      {streak}
-    />
-
-    {#if status === 'finished'}
-      <RunSummary
-        {wpm}
-        {rawWpm}
-        {accuracy}
-        {bestStreak}
-        {isNewBest}
-        onRestart={() => resetRun()}
-        onNextSnippet={() => resetRun(getNextSnippet(language, snippet.id))}
-      />
-    {/if}
-
-    <CodeArena
-      bind:this={arenaRef}
-      snippetTitle={snippet.title}
+  <div class="main-grid">
+    <LanguageSidebar
       {language}
-      code={snippet.code}
-      {typed}
-      {status}
-      {isFocused}
-      onFocus={() => (isFocused = true)}
-      onBlur={() => (isFocused = false)}
-      onKeydown={handleKeydown}
-      onRestart={() => resetRun()}
-      onSwitchSnippet={() => resetRun(getNextSnippet(language, snippet.id))}
+      {personalBests}
+      onSelectLanguage={selectLanguage}
     />
 
-    <section class="analytics-grid" aria-label="Session analytics">
-      <KeystrokeHeatmap {keyStats} />
-      <WpmChart samples={wpmSamples} />
-    </section>
-  </main>
+    <main class="workspace">
+      <MetricsStrip
+        {wpm}
+        {accuracy}
+        {timeDisplay}
+        {timeLabel}
+        {streak}
+      />
+
+      {#if status === 'finished'}
+        <RunSummary
+          {wpm}
+          {rawWpm}
+          {accuracy}
+          {bestStreak}
+          {isNewBest}
+          onRestart={() => resetRun()}
+          onNextSnippet={() => resetRun(getNextSnippet(language, snippet.id))}
+        />
+      {/if}
+
+      <CodeArena
+        bind:this={arenaRef}
+        snippetTitle={snippet.title}
+        {language}
+        code={snippet.code}
+        {typed}
+        {status}
+        {isFocused}
+        onFocus={() => (isFocused = true)}
+        onBlur={() => (isFocused = false)}
+        onKeydown={handleKeydown}
+        onRestart={() => resetRun()}
+        onSwitchSnippet={() => resetRun(getNextSnippet(language, snippet.id))}
+      />
+
+      <section class="analytics-grid" aria-label="Session analytics">
+        <KeystrokeHeatmap {keyStats} />
+        <WpmChart samples={wpmSamples} />
+      </section>
+    </main>
+  </div>
 </div>
 
 <style>
   .shell {
-    max-width: 1080px;
+    max-width: 1180px;
+    height: 100dvh;
+    overflow: hidden;
     margin: 0 auto;
-    padding: 0 1.25rem 2rem;
+    padding: 0 1.25rem 0.85rem;
     display: flex;
     flex-direction: column;
-    gap: 1.15rem;
+    gap: 0.75rem;
+  }
+
+  .main-grid {
+    display: grid;
+    grid-template-columns: 184px minmax(0, 1fr);
+    gap: 0.85rem;
+    flex: 1;
+    min-height: 0;
   }
 
   .workspace {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 0.65rem;
+    min-height: 0;
   }
 
   .analytics-grid {
     display: grid;
     grid-template-columns: 1.15fr 1fr;
-    gap: 0.85rem;
+    gap: 0.75rem;
+    flex-shrink: 0;
   }
 
-  @media (max-width: 860px) {
+  @media (max-width: 900px) {
+    .shell {
+      height: auto;
+      min-height: 100dvh;
+      overflow: visible;
+      padding-bottom: 1.5rem;
+    }
+
+    .main-grid {
+      grid-template-columns: 1fr;
+    }
+
     .analytics-grid {
       grid-template-columns: 1fr;
     }

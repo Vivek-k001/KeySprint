@@ -44,12 +44,13 @@
     background: var(--surface);
     border: 1px solid var(--accent);
     border-radius: 8px;
-    padding: 0.9rem 1.1rem;
+    padding: 0.6rem 0.95rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
+    gap: 0.85rem;
     flex-wrap: wrap;
+    flex-shrink: 0;
   }
 
   .summary-left {

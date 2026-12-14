@@ -1,6 +1,4 @@
 <script>
-  import { LANGUAGES } from '../snippets.js';
-
   const MODES = [
     { id: '15', label: '15s' },
     { id: '30', label: '30s' },
@@ -14,7 +12,6 @@
     soundEnabled,
     theme,
     bestWpm = 0,
-    onSelectLanguage,
     onSelectMode,
     onToggleSound,
     onToggleTheme
@@ -26,19 +23,6 @@
     <span class="brand-mark" aria-hidden="true">&gt;_</span>
     <span class="brand-name mono">KeySprint</span>
   </div>
-
-  <nav class="lang-tabs" aria-label="Language track">
-    {#each LANGUAGES as lang}
-      <button
-        type="button"
-        class="lang-tab"
-        class:active={language === lang}
-        onclick={() => onSelectLanguage(lang)}
-      >
-        {lang}
-      </button>
-    {/each}
-  </nav>
 
   <div class="controls">
     <div class="mode-group" role="group" aria-label="Sprint mode">
@@ -91,9 +75,10 @@
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding: 0.9rem 0;
+    padding: 0.65rem 0;
     border-bottom: 1px solid var(--border);
     flex-wrap: wrap;
+    flex-shrink: 0;
   }
 
   .brand {
@@ -121,31 +106,6 @@
     font-size: 1rem;
     font-weight: 600;
     letter-spacing: -0.02em;
-  }
-
-  .lang-tabs {
-    display: flex;
-    align-items: center;
-    gap: 0.15rem;
-    flex-wrap: wrap;
-  }
-
-  .lang-tab {
-    padding: 0.42rem 0.56rem;
-    font-size: 0.8rem;
-    font-weight: 500;
-    color: var(--text-muted);
-    border-bottom: 2px solid transparent;
-    transition: color 120ms ease, border-color 120ms ease;
-  }
-
-  .lang-tab:hover {
-    color: var(--text);
-  }
-
-  .lang-tab.active {
-    color: var(--text);
-    border-bottom-color: var(--accent);
   }
 
   .controls {

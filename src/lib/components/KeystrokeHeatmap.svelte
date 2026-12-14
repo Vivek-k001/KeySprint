@@ -118,10 +118,10 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 8px;
-    padding: 0.95rem 1.05rem;
+    padding: 0.7rem 0.9rem;
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: 0.5rem;
   }
 
   .panel-header {
@@ -174,16 +174,16 @@
   .keyboard {
     display: flex;
     flex-direction: column;
-    gap: 0.28rem;
+    gap: 0.22rem;
   }
 
   .kb-row {
     display: flex;
-    gap: 0.28rem;
+    gap: 0.22rem;
   }
 
   .keycap {
-    height: 28px;
+    height: 22px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -191,7 +191,7 @@
     border: 1px solid var(--border);
     background: var(--key-idle);
     color: var(--text-muted);
-    font-size: 0.66rem;
+    font-size: 0.62rem;
     font-weight: 500;
     user-select: none;
     transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
